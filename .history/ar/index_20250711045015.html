@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoomAI - AR Room Scanner</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="ar.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <!-- Component will be loaded here -->
+  </nav>
+
+  <!-- AR Interface -->
+  <div class="ar-container">
+    <div class="ar-viewport" id="ar-viewport">
+      <!-- AR content will be rendered here -->
+      <div class="ar-start-screen">
+        <h2>Scan Your Room</h2>
+        <p>Move your device slowly to detect surfaces and walls</p>
+        <div class="ar-scan-animation">
+          <div class="scan-line"></div>
+        </div>
+        <button id="start-scan" class="btn btn-accent">
+          <i class="fas fa-camera"></i> Start Scanning
+        </button>
+      </div>
+    </div>
+
+    <!-- AR Controls -->
+    <div class="ar-controls">
+      <div class="control-grid">
+        <button class="control-btn" title="move" id="move-btn" data-tooltip="Move">
+          <i class="fas fa-arrows-alt"></i>
+        </button>
+        <button class="control-btn" title="rotate" id="rotate-btn" data-tooltip="Rotate">
+          <i class="fas fa-sync-alt"></i>
+        </button>
+        <button class="control-btn active" title="place" id="place-btn" data-tooltip="Place">
+          <i class="fas fa-mouse-pointer"></i>
+        </button>
+        <button class="control-btn" title="delete" id="delete-btn" data-tooltip="Delete">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+        <button class="control-btn" title="capture" id="capture-btn" data-tooltip="Capture">
+          <i class="fas fa-camera"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Furniture Palette -->
+    <div class="furniture-palette">
+      <div class="palette-header">
+        <h3>Furniture</h3>
+        <button id="close-palette" title="color" class="btn btn-icon btn-sm">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="palette-items">
+        <div class="category">
+          <h4 class="category-title">Living Room</h4>
+          <div class="furniture-grid">
+            <div class="furniture-item" data-model="sofa-modern">
+              <img src="../assets/images/lounge-sofa.webp" alt="Modern Sofa">
+              <span>Sofa</span>
+            </div>
+            <div class="furniture-item" data-model="coffee-table">
+              <img src="../assets/images/coffe-table.webp" alt="Coffee Table">
+              <span>Coffee Table</span>
+            </div>
+            <div class="furniture-item" data-model="tv-stand">
+              <img src="../assets/images/tv-stand.webp" alt="TV Stand">
+              <span>TV Stand</span>
+            </div>
+          </div>
+        </div>
+        <div class="category">
+          <h4 class="category-title">Bedroom</h4>
+          <div class="furniture-grid">
+            <div class="furniture-item" data-model="bed-queen">
+              <img src="../assets/models/bed-thumb.jpg" alt="Queen Bed">
+              <span>Queen Bed</span>
+            </div>
+            <div class="furniture-item" data-model="nightstand">
+              <img src="../assets/models/nightstand-thumb.jpg" alt="Nightstand">
+              <span>Nightstand</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Assistant Panel -->
+    <div class="ai-panel">
+      <div class="ai-header">
+        <h3>AI Design Assistant</h3>
+        <button id="close-ai" title="close" class="btn btn-icon btn-sm">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="ai-messages" id="ai-messages">
+        <div class="ai-message ai-message-bot">
+          Hello! I'm your AI design assistant. I can help you arrange furniture in your room. 
+          Would you like me to suggest a layout based on your space?
+        </div>
+        <div class="ai-suggestions">
+          <div class="ai-suggestion">Suggest a modern living room setup</div>
+          <div class="ai-suggestion">Show me sofas under $1000</div>
+          <div class="ai-suggestion">Create a minimalist design</div>
+        </div>
+      </div>
+      <div class="ai-input-container">
+        <input type="text" class="ai-input" placeholder="Ask the AI assistant...">
+        <button title="send" class="ai-send">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Room Dimensions Panel -->
+    <div class="dimensions-panel">
+      <h3>Room Dimensions</h3>
+      <div class="dimension-inputs">
+        <div class="dimension-input">
+          <label>Length (ft)</label>
+          <input type="number" placeholder="Enter length" id="room-length" value="12" min="1">
+        </div>
+        <div class="dimension-input">
+          <label>Width (ft)</label>
+          <input type="number" placeholder="Enter width" id="room-width" value="10" min="1">
+        </div>
+        <div class="dimension-input">
+          <label>Height (ft)</label>
+          <input type="number" placeholder="Enter height" id="room-height" value="8" min="1">
+        </div>
+      </div>
+      <button id="apply-dimensions" class="btn btn-primary btn-sm">Apply</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="ar.js"></script>
+  <script>
+    // Load components
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponent('navbar', '.navbar');
+      
+      // Initialize AR interface
+      initARInterface();
+    });
+  </script>
+</body>
+</html>

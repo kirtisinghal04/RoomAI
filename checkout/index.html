@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoomAI - Checkout</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="checkout.css">
+  <link rel="icon" href="/assets/images/logo1.jpg">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar"></nav>
+
+  <!-- Checkout Container -->
+  <div class="checkout-container">
+    <!-- Checkout Progress -->
+    <div class="checkout-progress">
+      <div class="progress-steps">
+        <div class="progress-step active" data-step="1">
+          <div class="step-number">1</div>
+          <div class="step-label">Shipping</div>
+        </div>
+        <div class="progress-step" data-step="2">
+          <div class="step-number">2</div>
+          <div class="step-label">Payment</div>
+        </div>
+        <div class="progress-step" data-step="3">
+          <div class="step-number">3</div>
+          <div class="step-label">Review</div>
+        </div>
+        <div class="progress-step" data-step="4">
+          <div class="step-number">4</div>
+          <div class="step-label">Confirmation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Content -->
+    <div class="checkout-content">
+      <!-- Left Column - Form -->
+      <div class="checkout-form-container">
+        <!-- Step 1: Shipping -->
+        <form class="checkout-form active" id="shipping-form" data-step="1">
+          <h2>Shipping Information</h2>
+          
+          <div class="form-group">
+            <label for="shipping-email">Email</label>
+            <input type="email" id="shipping-email" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="shipping-first-name">First Name</label>
+              <input type="text" id="shipping-first-name" required>
+            </div>
+            <div class="form-group">
+              <label for="shipping-last-name">Last Name</label>
+              <input type="text" id="shipping-last-name" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="shipping-address">Address</label>
+            <input type="text" id="shipping-address" placeholder="Street address" required>
+          </div>
+          
+          <div class="form-group">
+            <input type="text" id="shipping-address2" placeholder="Apt, suite, unit, etc. (optional)">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="shipping-city">City</label>
+              <input type="text" id="shipping-city" required>
+            </div>
+            <div class="form-group">
+              <label for="shipping-country">Country</label>
+              <select id="shipping-country" required>
+                <option value="">Select country</option>
+                <option value="US">India</option>
+                <option value="CA">Canada</option>
+                <option value="UK">United Kingdom</option>
+                <!-- More countries would be added -->
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="shipping-state">State/Province</label>
+              <select id="shipping-state" required>
+                <option value="">Select state</option>
+                <option value="">Rajasthan</option>
+                <option value="">Goa</option>
+                <option value="">Assam</option>
+                <option value="">Gujarat</option>
+                <option value="">Manipur</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="shipping-zip">ZIP/Postal Code</label>
+              <input type="text" id="shipping-zip" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="shipping-phone">Phone</label>
+            <input type="tel" id="shipping-phone" required>
+          </div>
+          
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="save-shipping">
+            <label for="save-shipping">Save this information for next time</label>
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="cancel-order">Cancel Order</button>
+            <button type="button" class="btn btn-primary" id="continue-to-payment">Continue to Payment</button>
+          </div>
+        </form>
+
+        <!-- Step 2: Payment -->
+        <form class="checkout-form" id="payment-form" data-step="2">
+          <h2>Payment Method</h2>
+          
+          <div class="payment-methods">
+            <div class="payment-method active">
+              <input type="radio" name="payment-method" id="payment-credit" value="credit" checked>
+              <label for="payment-credit">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+                <span>Credit Card</span>
+              </label>
+              <div class="payment-details">
+                <div class="form-group">
+                  <label for="card-number">Card Number</label>
+                  <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="card-name">Name on Card</label>
+                  <input type="text" id="card-name" required>
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="card-expiry">Expiry Date</label>
+                    <input type="text" id="card-expiry" placeholder="MM/YY" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="card-cvc">CVC</label>
+                    <input type="text" id="card-cvc" placeholder="123" required>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="payment-method">
+              <input type="radio" name="payment-method" id="payment-paypal" value="paypal">
+              <label for="payment-paypal">
+                <i class="fab fa-cc-paypal"></i>
+                <span>PayPal</span>
+              </label>
+            </div>
+            
+            <div class="payment-method">
+              <input type="radio" name="payment-method" id="payment-apple" value="apple">
+              <label for="payment-apple">
+                <i class="fab fa-cc-apple-pay"></i>
+                <span>Apple Pay</span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="save-payment">
+            <label for="save-payment">Save this payment method</label>
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="back-to-shipping">Back to Shipping</button>
+            <button type="button" class="btn btn-primary" id="continue-to-review">Review Order</button>
+          </div>
+        </form>
+
+        <!-- Step 3: Review -->
+        <form class="checkout-form" id="review-form" data-step="3">
+          <h2>Review Your Order</h2>
+          
+          <div class="review-section">
+            <h3>Shipping Information</h3>
+            <div id="review-shipping-details">
+              <!-- Filled by JavaScript -->
+            </div>
+            <button type="button" class="btn-text" id="edit-shipping">Edit</button>
+          </div>
+          
+          <div class="review-section">
+            <h3>Payment Method</h3>
+            <div id="review-payment-details">
+              <!-- Filled by JavaScript -->
+            </div>
+            <button type="button" class="btn-text" id="edit-payment">Edit</button>
+          </div>
+          
+          <div class="review-section">
+            <h3>Items</h3>
+            <div class="review-items" id="review-items">
+              <!-- Filled by JavaScript -->
+            </div>
+          </div>
+          
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="agree-terms" required>
+            <label for="agree-terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Return Policy</a></label>
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="back-to-payment">Back to Payment</button>
+            <button type="submit" class="btn btn-accent" id="place-order">Place Order</button>
+          </div>
+        </form>
+
+        <!-- Step 4: Confirmation -->
+        <div class="checkout-form" id="confirmation" data-step="4">
+          <div class="confirmation-content">
+            <div class="confirmation-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for your purchase. Your order has been received and is being processed.</p>
+            <div class="order-summary">
+              <div class="order-detail">
+                <span>Order Number:</span>
+                <strong id="order-number">ROOM-2023-45678</strong>
+              </div>
+              <div class="order-detail">
+                <span>Date:</span>
+                <strong id="order-date">October 15, 2023</strong>
+              </div>
+              <div class="order-detail">
+                <span>Total:</span>
+                <strong id="order-total">$1,245.00</strong>
+              </div>
+            </div>
+            <div class="confirmation-actions">
+              <a href="../dashboard/orders.html" class="btn btn-primary">View Order Details</a>
+              <a href="../catalog/" class="btn btn-outline">Continue Shopping</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Summary -->
+      <div class="checkout-summary">
+        <div class="summary-container">
+          <h3>Order Summary</h3>
+          
+          <div class="summary-items" id="summary-items">
+            <!-- Filled by JavaScript -->
+          </div>
+          
+          <div class="summary-totals">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">$1,150.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span id="summary-shipping">$45.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax</span>
+              <span id="summary-tax">$50.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="summary-total">$1,245.00</span>
+            </div>
+          </div>
+          
+          <div class="promo-code">
+            <label for="promo-code">Promo Code</label>
+            <div class="promo-input">
+              <input type="text" id="promo-code" placeholder="Enter code">
+              <button type="button" class="btn btn-sm" id="apply-promo">Apply</button>
+            </div>
+            <div class="promo-message" id="promo-message"></div>
+          </div>
+          
+          <div class="secure-checkout">
+            <i class="fas fa-lock"></i>
+            <span>Secure Checkout</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="../assets/js/main.js"></script>
+  <script src="checkout.js"></script>
+  <script>
+    // Load components
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponent('navbar', '.navbar');
+      loadComponent('footer', '.footer');
+      
+      // Initialize checkout functionality
+      initCheckout();
+    });
+  </script>
+</body>
+</html>

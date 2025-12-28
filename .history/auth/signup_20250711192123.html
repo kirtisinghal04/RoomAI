@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoomAI - Sign Up</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <!-- Illustration Side -->
+        <div class="auth-illustration">
+          <img src="../assets/images/bedroom-design.webp" alt="Room Design" />
+          <h2>Create Your Account</h2>
+          <p>
+            Join RoomAI to start designing your perfect space with our AR tools
+            and AI recommendations.
+          </p>
+        </div>
+
+        <!-- Form Side -->
+        <div class="auth-form-container">
+          <div class="auth-logo">
+            <img src="../assets/" alt="logo" />
+            <h1>RoomAI</h1>
+          </div>
+
+          <div class="auth-message auth-success" id="signupSuccess">
+            Account created successfully!
+          </div>
+
+          <div class="auth-message auth-error" id="signupError">
+            Error creating account
+          </div>
+
+          <h2 class="auth-title">Get Started</h2>
+
+          <!-- OAuth Buttons -->
+          <div class="oauth-buttons">
+            <button class="oauth-btn google">
+              <i class="fab fa-google"></i> Continue with Google
+            </button>
+            <button class="oauth-btn apple">
+              <i class="fab fa-apple"></i> Continue with Apple
+            </button>
+          </div>
+
+          <div class="divider">or</div>
+
+          <!-- Signup Form -->
+          <form class="auth-form" id="signupForm">
+            <div class="form-group">
+              <label for="signupName">Full Name</label>
+              <div class="input-with-icon">
+                <i class="fas fa-user"></i>
+                <input
+                  type="text"
+                  id="signupName"
+                  class="form-control"
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signupEmail">Email</label>
+              <div class="input-with-icon">
+                <i class="fas fa-envelope"></i>
+                <input
+                  type="email"
+                  id="signupEmail"
+                  class="form-control"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock"></i>
+                <input
+                  type="password"
+                  id="signupPassword"
+                  class="form-control"
+                  placeholder="Create a password"
+                  required
+                />
+                <span class="password-toggle" id="signupToggle">
+                  <i class="fas fa-eye"></i>
+                </span>
+              </div>
+              <div class="text-sm text-gray">
+                Minimum 8 characters with at least one number
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signupConfirm">Confirm Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock"></i>
+                <input
+                  type="password"
+                  id="signupConfirm"
+                  class="form-control"
+                  placeholder="Confirm your password"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <input type="checkbox" id="termsAgree" />
+              <label for="termsAgree" class="inline">
+                I agree to the <a href="#">Terms of Service</a> and
+                <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-auth btn-auth-accent">
+              Create Account
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Already have an account? <a href="login.html">Log in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize auth functionality
+        initAuth();
+
+        // Password toggle
+        const signupToggle = document.getElementById("signupToggle");
+        const signupPassword = document.getElementById("signupPassword");
+
+        signupToggle.addEventListener("click", function () {
+          const icon = this.querySelector("i");
+          if (signupPassword.type === "password") {
+            signupPassword.type = "text";
+            icon.classList.replace("fa-eye", "fa-eye-slash");
+          } else {
+            signupPassword.type = "password";
+            icon.classList.replace("fa-eye-slash", "fa-eye");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

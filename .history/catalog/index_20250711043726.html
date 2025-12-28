@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoomAI - Furniture Catalog</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="catalog.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <!-- Component will be loaded here -->
+    </nav>
+
+    <!-- Main Content -->
+    <main class="catalog-container">
+      <div class="container">
+        <div class="catalog-header">
+          <h1>Furniture Catalog</h1>
+          <div class="catalog-controls">
+            <div class="search-bar">
+              <input type="text" placeholder="Search furniture..." />
+              <button class="btn btn-icon" title="search">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+            <button id="filter-toggle" class="btn btn-outline">
+              <i class="fas fa-filter"></i> Filters
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Filters Sidebar -->
+          <aside class="filters-sidebar">
+            <div class="filter-section">
+              <h3>Categories</h3>
+              <ul class="filter-list">
+                <li>
+                  <input type="checkbox" id="cat-sofas" checked />
+                  <label for="cat-sofas">Sofas & Couches</label>
+                </li>
+                <li>
+                  <input type="checkbox" id="cat-tables" checked />
+                  <label for="cat-tables">Tables</label>
+                </li>
+                <li>
+                  <input type="checkbox" id="cat-chairs" checked />
+                  <label for="cat-chairs">Chairs</label>
+                </li>
+                <li>
+                  <input type="checkbox" id="cat-beds" checked />
+                  <label for="cat-beds">Beds</label>
+                </li>
+                <li>
+                  <input type="checkbox" id="cat-storage" checked />
+                  <label for="cat-storage">Storage</label>
+                </li>
+                <li>
+                  <input type="checkbox" id="cat-lighting" checked />
+                  <label for="cat-lighting">Lighting</label>
+                </li>
+              </ul>
+            </div>
+
+            <div class="filter-section">
+              <h3>Styles</h3>
+              <ul class="filter-list">
+                <li>
+                  <input type="checkbox" id="style-modern" checked />
+                  <label for="style-modern">Modern</label>
+                </li>
+                <li>
+                  <input type="checkbox" id="style-minimal" checked />
+                  <label for="style-minimal">Minimalist</label>
+                </li>
+                <li>
+                  <input type="checkbox" id="style-industrial" checked />
+                  <label for="style-industrial">Industrial</label>
+                </li>
+                <li>
+                  <input type="checkbox" id="style-scandinavian" checked />
+                  <label for="style-scandinavian">Scandinavian</label>
+                </li>
+                <li>
+                  <input type="checkbox" id="style-traditional" checked />
+                  <label for="style-traditional">Traditional</label>
+                </li>
+              </ul>
+            </div>
+
+            <div class="filter-section">
+              <h3>Price Range</h3>
+              <div class="price-range">
+                <input
+                  type="range"
+                  id="price-range"
+                  min="0"
+                  max="5000"
+                  value="5000"
+                  placeholder="Select Price Range"
+                />
+                <div class="price-values">
+                  <span>$0</span>
+                  <span>$5000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <h3>Colors</h3>
+              <div class="color-filters">
+                <button
+                  class="color-option"
+                  data-color="black"
+                  style="background-color: #000"
+                  title="black"
+                ></button>
+                <button
+                  class="color-option"
+                  data-color="white"
+                  style="background-color: #fff; border: 1px solid #ddd"
+                  title="white"
+                ></button>
+                <button
+                  class="color-option"
+                  data-color="gray"
+                  style="background-color: #808080"
+                  title="grey"
+                ></button>
+                <button
+                  class="color-option"
+                  data-color="brown"
+                  style="background-color: #a52a2a"
+                  title="red"
+                ></button>
+                <button
+                  class="color-option"
+                  data-color="blue"
+                  style="background-color: #0000ff"
+                  title="blue"
+                ></button>
+                <button
+                  class="color-option"
+                  data-color="green"
+                  style="background-color: #008000"
+                  title="green"
+                ></button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="apply-filters">
+              Apply Filters
+            </button>
+            <button class="btn btn-outline" id="reset-filters">Reset</button>
+          </aside>
+
+          <!-- Product Grid -->
+          <div class="product-grid">
+            <!-- Product items will be loaded here -->
+            <div
+              class="product-item"
+              data-category="sofas"
+              data-style="modern"
+              data-price="899"
+              data-colors="black,gray"
+            >
+              <div class="product-image">
+                <img
+                  src="../assets/images/lounge-sofa.webp"
+                  alt="modern-lounge-sofa"
+                />
+                <button title="wishlist" class="wishlist-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+                <button class="ar-preview-btn">
+                  <i class="fas fa-camera"></i> View in AR
+                </button>
+              </div>
+              <div class="product-info">
+                <h3>Modern Lounge Sofa</h3>
+                <div class="product-meta">
+                  <span class="product-category">Sofa</span>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>4.5</span>
+                  </div>
+                </div>
+                <div class="product-price">$899</div>
+                <button class="btn btn-primary btn-sm add-to-cart">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-item"
+              data-category="tables"
+              data-style="scandinavian"
+              data-price="349"
+              data-colors="brown,white"
+            >
+              <div class="product-image">
+                <img
+                  src="../assets/images/coffe-table.webp"
+                  alt="modern-lounge-sofa"
+                />
+                <button title="wishlist" class="wishlist-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+                <button class="ar-preview-btn">
+                  <i class="fas fa-camera"></i> View in AR
+                </button>
+              </div>
+              <div class="product-info">
+                <h3>Scandinavian Coffee Table</h3>
+                <div class="product-meta">
+                  <span class="product-category">Table</span>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>4.0</span>
+                  </div>
+                </div>
+                <div class="product-price">$349</div>
+                <button class="btn btn-primary btn-sm add-to-cart">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-item"
+              data-category="chairs"
+              data-style="industrial"
+              data-price="199"
+              data-colors="black"
+            >
+              <div class="product-image">
+                <img src="../assets/images/chairs.webp" alt="" />
+                <button title="cart" class="wishlist-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+                <button class="ar-preview-btn">
+                  <i class="fas fa-camera"></i> View in AR
+                </button>
+              </div>
+              <div class="product-info">
+                <h3>Industrial Metal Chair</h3>
+                <div class="product-meta">
+                  <span class="product-category">Chair</span>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>5.0</span>
+                  </div>
+                </div>
+                <div class="product-price">$199</div>
+                <button class="btn btn-primary btn-sm add-to-cart">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-item"
+              data-category="beds"
+              data-style="modern"
+              data-price="1299"
+              data-colors="gray,white"
+            >
+              <div class="product-image">
+                <img src="../assets/images/bed.jpg" alt="" />
+                <button title="cart" class="wishlist-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+                <button class="ar-preview-btn">
+                  <i class="fas fa-camera"></i> View in AR
+                </button>
+              </div>
+              <div class="product-info">
+                <h3>Modern Platform Bed</h3>
+                <div class="product-meta">
+                  <span class="product-category">Bed</span>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>4.5</span>
+                  </div>
+                </div>
+                <div class="product-price">$1,299</div>
+                <button class="btn btn-primary btn-sm add-to-cart">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-item"
+              data-category="storage"
+              data-style="minimal"
+              data-price="499"
+              data-colors="white"
+            >
+              <div class="product-image">
+                <img src="../assets/images/chairs.webp" alt="dresser" />
+                <button title="cart" class="wishlist-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+                <button class="ar-preview-btn">
+                  <i class="fas fa-camera"></i> View in AR
+                </button>
+              </div>
+              <div class="product-info">
+                <h3>Minimalist Dresser</h3>
+                <div class="product-meta">
+                  <span class="product-category">Dresser</span>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>4.0</span>
+                  </div>
+                </div>
+                <div class="product-price">$499</div>
+                <button class="btn btn-primary btn-sm add-to-cart">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-item"
+              data-category="lighting"
+              data-style="industrial"
+              data-price="149"
+              data-colors="black"
+            >
+              <div class="product-image">
+                <img src="../assets/images/light.jpg" alt="" />
+                <button title="cart" class="wishlist-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+                <button class="ar-preview-btn">
+                  <i class="fas fa-camera"></i> View in AR
+                </button>
+              </div>
+              <div class="product-info">
+                <h3>Industrial Pendant Light</h3>
+                <div class="product-meta">
+                  <span class="product-category">Lighting</span>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>4.5</span>
+                  </div>
+                </div>
+                <div class="product-price">$149</div>
+                <button class="btn btn-primary btn-sm add-to-cart">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <!-- Component will be loaded here -->
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/main.js"></script>
+    <script src="catalog.js"></script>
+    <script>
+      // Load components
+      document.addEventListener("DOMContentLoaded", function () {
+        loadComponent("navbar", ".navbar");
+        loadComponent("footer", ".footer");
+      });
+    </script>
+  </body>
+</html>

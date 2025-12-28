@@ -1,0 +1,215 @@
+/* Auth System Variables */
+:root {
+  --auth-primary: #4a6fa5;
+  --auth-primary-light: #6b8cbc;
+  --auth-accent: #ff7e5f;
+  --auth-light: #f8f9fa;
+  --auth-dark: #343a40;
+  --auth-success: #28a745;
+  --auth-error: #dc3545;
+}
+
+/* Auth Layout */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f9f9f9;
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  height: 80vh;
+  max-height: 700px;
+}
+
+.auth-illustration {
+  flex: 1;
+  background: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-right: 1px solid #f0f0f0;
+  overflow: hidden;
+}
+
+.auth-illustration img {
+  max-width: 80%;
+  height: auto;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  object-fit: contain;
+}
+
+.auth-illustration h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: var(--auth-dark);
+  font-weight: 600;
+}
+
+.auth-illustration p {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.6;
+  max-width: 80%;
+}
+
+.auth-form-container {
+  flex: 1;
+  padding: 40px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.auth-form-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Form Elements */
+.auth-form {
+  width: 100%;
+  max-width: 380px;
+  /* Reduced from 400px for better proportion */
+  margin: 0 auto;
+}
+
+/* Textarea specific styles */
+.auth-form textarea.form-control {
+  min-height: 100px;
+  max-width: 100%;
+  resize: vertical;
+  /* Allows vertical resize only */
+  padding: 12px 15px;
+  /* Adjusted padding */
+  line-height: 1.5;
+}
+
+/* Other form elements */
+.auth-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  padding-top: 10px;
+}
+
+.auth-logo img {
+  height: 50px;
+  width: 50px;
+  margin-right: 15px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.auth-logo h1 {
+  font-size: 1.8rem;
+  color: var(--auth-primary);
+  font-weight: 700;
+}
+
+.auth-title {
+  font-size: 1.5rem;
+  color: var(--auth-dark);
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  width: 100%;
+  /* Ensure full width of parent */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #555;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.input-with-icon {
+  position: relative;
+  width: 100%;
+}
+
+.input-with-icon i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 1rem;
+}
+
+.form-control {
+  width: calc(100% - 65px);
+  /* Adjusted width calculation */
+  padding: 12px 20px 12px 45px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  background-color: #fafafa;
+  box-sizing: border-box;
+  /* Include padding in width calculation */
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--auth-primary);
+  box-shadow: 0 0 0 2px rgba(74, 111, 165, 0.1);
+  background-color: white;
+}
+
+/* ... (rest of your existing CSS remains the same) ... */
+
+/* Responsive */
+@media (max-width: 768px) {
+  .auth-card {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+  }
+
+  .auth-illustration {
+    padding: 30px 20px;
+    border-right: none;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .auth-illustration img {
+    max-width: 70%;
+  }
+
+  .auth-form-container {
+    padding: 30px 20px;
+  }
+
+  .auth-form {
+    max-width: 100%;
+  }
+
+  .form-control {
+    width: calc(100% - 45px);
+    /* Adjusted for mobile */
+  }
+}

@@ -1,0 +1,14 @@
+@media (max-width: 768px) {
+  .auth-card {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .auth-illustration {
+    padding: 20px;
+  }
+
+  .auth-form-container {
+    padding: 30px 20px;
+  }
+}

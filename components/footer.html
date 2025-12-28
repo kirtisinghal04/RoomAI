@@ -1,0 +1,232 @@
+<!-- Footer Component -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-title">RoomAI</h3>
+        <p class="footer-about">
+          Transform your space with augmented reality and AI-powered design.
+          Visualize furniture in your room before you buy.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+          <a href="#" aria-label="Instagram"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Pinterest"
+            ><i class="fab fa-pinterest-p"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="../">Home</a></li>
+          <li><a href="../catalog/">Furniture Catalog</a></li>
+          <li><a href="../ar/">AR Room Designer</a></li>
+          <li><a href="../dashboard/">My Projects</a></li>
+          <li><a href="../auth/login.html">Sign In</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Help</h3>
+        <ul class="footer-links">
+          <li><a href="../help/faq.html">FAQ</a></li>
+          <li><a href="../help/shipping.html">Shipping & Returns</a></li>
+          <li><a href="../help/privacy.html">Privacy Policy</a></li>
+          <li><a href="../help/terms.html">Terms of Service</a></li>
+          <li><a href="../help/contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Newsletter</h3>
+        <p class="footer-text">
+          Subscribe to get design tips and special offers.
+        </p>
+        
+<form class="newsletter-form">
+  <input type="email" name="user_email" placeholder="Your email address" required />
+  <button type="submit" class="btn btn-accent">Subscribe</button>
+</form>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="payment-methods">
+        <i class="fab fa-cc-visa" title="Visa"></i>
+        <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+        <i class="fab fa-cc-amex" title="American Express"></i>
+        <i class="fab fa-cc-paypal" title="PayPal"></i>
+        <i class="fab fa-cc-apple-pay" title="Apple Pay"></i>
+      </div>
+      <div class="copyright">
+        &copy; <span id="current-year"></span> RoomAI. All rights reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Footer Styles */
+  .footer {
+    background-color: var(--dark);
+    color: white;
+    padding: 60px 0 30px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+
+  .footer-title {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+  }
+
+  .footer-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 2px;
+    background-color: var(--accent);
+  }
+
+  .footer-about {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 15px;
+  }
+
+  .social-links a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: var(--transition);
+  }
+
+  .social-links a:hover {
+    background-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .footer-links {
+    list-style: none;
+  }
+
+  .footer-links li {
+    margin-bottom: 12px;
+  }
+
+  .footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: var(--transition);
+  }
+
+  .footer-links a:hover {
+    color: white;
+    padding-left: 5px;
+  }
+
+  .footer-text {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .newsletter-form input {
+    padding: 12px 15px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .payment-methods {
+    display: flex;
+    gap: 15px;
+    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .copyright {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+</style>
+
+<!-- EmailJS SDK -->
+<script>
+  (function () {
+    emailjs.init("y9lQA17aFZD1PgLlL"); // Your Public Key
+  })();
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+
+    const newsletterForm = document.querySelector(".newsletter-form");
+    if (newsletterForm) {
+      newsletterForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        emailjs.sendForm("service_jpx8gut", "template_gloebwr", newsletterForm)
+          .then(() => {
+            alert("Thanks for subscribing!");
+            newsletterForm.reset();
+          })
+          .catch((error) => {
+            alert("Failed to subscribe. Please try again.");
+            console.error("EmailJS error:", error);
+          });
+      });
+    }
+  });
+</script>
+
+

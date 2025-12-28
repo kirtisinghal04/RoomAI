@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoomAI - AR Interior Design</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="/assets/images/">
+    <style>
+      /* Homepage Specific Styles */
+      .hero {
+        min-height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("assets/images/hero-bg.jpg") no-repeat center center/cover;
+        color: white;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        max-width: 600px;
+        z-index: 2;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+      }
+
+      .hero-subtitle {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .features {
+        padding: 5rem 0;
+        background-color: white;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--primary);
+        text-align: center;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        animation-delay: 100ms;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-title {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+      }
+
+      .feature-description {
+        color: var(--gray);
+      }
+
+      .showcase {
+        padding: 5rem 0;
+        background-color: var(--light-gray);
+      }
+
+      .showcase-item {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        margin-bottom: 3rem;
+      }
+
+      .showcase-item:nth-child(even) {
+        flex-direction: row-reverse;
+      }
+
+      .showcase-image {
+        flex: 1;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .showcase-content {
+        flex: 1;
+      }
+
+      .showcase-title {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .testimonials {
+        padding: 5rem 0;
+        background-color: white;
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .testimonial-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--light-gray);
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .author-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .author-name {
+        font-weight: 600;
+      }
+
+      .author-role {
+        color: var(--gray);
+        font-size: 0.875rem;
+      }
+
+      .cta {
+        padding: 5rem 0;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        text-align: center;
+      }
+
+      .cta-title {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .cta-subtitle {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        opacity: 0.9;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .showcase-item {
+          flex-direction: column;
+        }
+
+        .showcase-item:nth-child(even) {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <!-- Component will be loaded here -->
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content animate-slide-up">
+          <h1 class="hero-title">Design Your Dream Space in AR</h1>
+          <p class="hero-subtitle">
+            Visualize furniture in your room before buying with our augmented
+            reality technology and AI-powered design recommendations.
+          </p>
+          <div class="btn-group">
+            <a href="ar/" class="btn btn-accent">
+              <i class="fas fa-camera"></i> Start AR Room Scan
+            </a>
+            <a href="catalog/" class="btn btn-outline">
+              <i class="fas fa-couch"></i> Browse Furniture
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">Transform Your Space with RoomAI</h2>
+        <div class="features-grid">
+          <div class="feature-card animate-fade">
+            <div class="feature-icon">
+              <i class="fas fa-vr-cardboard"></i>
+            </div>
+            <h3 class="feature-title">AR Visualization</h3>
+            <p class="feature-description">
+              See furniture in your actual space before buying with our
+              augmented reality technology.
+            </p>
+          </div>
+          <div class="feature-card animate-fade">
+            <div class="feature-icon">
+              <i class="fas fa-robot"></i>
+            </div>
+            <h3 class="feature-title">AI Design Assistant</h3>
+            <p class="feature-description">
+              Get personalized recommendations from our AI based on your room
+              dimensions and style.
+            </p>
+          </div>
+          <div class="feature-card animate-fade">
+            <div class="feature-icon">
+              <i class="fas fa-sliders-h"></i>
+            </div>
+            <h3 class="feature-title">Easy Customization</h3>
+            <p class="feature-description">
+              Swap colors, materials, and layouts with a single tap to find your
+              perfect match.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase Section -->
+    <section class="showcase">
+      <div class="container">
+        <div class="showcase-item">
+          <div class="showcase-image">
+            <img
+              src="/roomAI/assets/images/living.avif"
+              alt="Living room design"
+            />
+          </div>
+          <div class="showcase-content">
+            <h3 class="showcase-title">Modern Living Room Designs</h3>
+            <p>
+              Explore thousands of modern living room setups that perfectly
+              match your space and style. Our AI will suggest the best
+              arrangements based on your room dimensions.
+            </p>
+            <a href="catalog/?category=living-room" class="btn btn-primary mt-3"
+              >Browse Living Rooms</a
+            >
+          </div>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-image">
+            <img src="/roomAI/assets/images/bed.jpg" alt="Bedroom design" />
+          </div>
+          <div class="showcase-content">
+            <h3 class="showcase-title">Bedroom Makeovers</h3>
+            <p>
+              Create your perfect bedroom sanctuary with our curated collection
+              of beds, nightstands, and lighting options that work in any space.
+            </p>
+            <a href="catalog/?category=bedroom" class="btn btn-primary mt-3"
+              >Browse Bedrooms</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "RoomAI completely transformed how I shop for furniture. Being
+              able to see pieces in my actual space saved me from making costly
+              mistakes."
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="assets/images/Saloni.jpg"
+                alt="Saloni J."
+                class="author-avatar"
+              />
+              <div>
+                <div class="author-name">Saloni J.</div>
+                <div class="author-role">Homeowner</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "The AI design suggestions were spot on! It understood my
+              minimalist style and recommended pieces I would have never
+              considered."
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="assets/images/MominaZ.jpg"
+                alt="Momina T."
+                class="author-avatar"
+              />
+              <div>
+                <div class="author-name">Momina T.</div>
+                <div class="author-role">Interior Designer</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "As someone who's not tech-savvy, I was surprised how easy it was
+              to use the AR features. The results were amazing!"
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="assets/images/Chirag.jpg"
+                alt="Chirag M."
+                class="author-avatar"
+              />
+              <div>
+                <div class="author-name">Chirag M.</div>
+                <div class="author-role">First-time User</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <div class="container">
+        <h2 class="cta-title">Ready to Transform Your Space?</h2>
+        <p class="cta-subtitle">
+          Join thousands of happy customers who have redesigned their homes with
+          RoomAI.
+        </p>
+        <a href="/roomAI/auth/signup.html" class="btn btn-accent btn-lg"
+          >Get Started for Free</a
+        >
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <!-- Component will be loaded here -->
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script>
+      // Homepage specific scripts
+      document.addEventListener("DOMContentLoaded", function () {
+        // Load navbar and footer components
+        loadComponent("navbar", ".navbar");
+        loadComponent("footer", ".footer");
+
+        // Intersection Observer for animations
+        const animateOnScroll = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("animate-fade");
+                animateOnScroll.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        document
+          .querySelectorAll(".feature-card, .showcase-item, .testimonial-card")
+          .forEach((el) => {
+            animateOnScroll.observe(el);
+          });
+      });
+    </script>
+    <!-- Include Navbar -->
+    <script>
+      fetch("components/navbar.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.querySelector("nav.navbar").innerHTML = data;
+        });
+    </script>
+
+    <!-- Include Footer -->
+    <script>
+      fetch("components/footer.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.querySelector("footer.footer").innerHTML = data;
+        });
+    </script>
+
+    <!-- Include Loader -->
+    <script>
+      fetch("components/loader.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.body.insertAdjacentHTML("beforeend", data);
+        });
+    </script>
+  </body>
+</html>

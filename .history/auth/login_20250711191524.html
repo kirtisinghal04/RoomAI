@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoomAI - Login</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <!-- Illustration Side -->
+        <div class="auth-illustration">
+          <img src="../assets/images/" alt="Room Design" />
+          <h2>Design Your Dream Space</h2>
+          <p>
+            Login to access your saved designs, favorites, and personalized
+            recommendations.
+          </p>
+        </div>
+
+        <!-- Form Side -->
+        <div class="auth-form-container">
+          <div class="auth-logo">
+            <img src="../assets/images/logo-icon.svg" alt="RoomAI" />
+            <h1>RoomAI</h1>
+          </div>
+
+          <div class="auth-message auth-error" id="loginError">
+            Invalid email or password
+          </div>
+
+          <h2 class="auth-title">Welcome Back</h2>
+
+          <!-- OAuth Buttons -->
+          <div class="oauth-buttons">
+            <button class="oauth-btn google">
+              <i class="fab fa-google"></i> Continue with Google
+            </button>
+            <button class="oauth-btn apple">
+              <i class="fab fa-apple"></i> Continue with Apple
+            </button>
+          </div>
+
+          <div class="divider">or</div>
+
+          <!-- Login Form -->
+          <form class="auth-form" id="loginForm">
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <div class="input-with-icon">
+                <i class="fas fa-envelope"></i>
+                <input
+                  type="email"
+                  id="loginEmail"
+                  class="form-control"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock"></i>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  required
+                />
+                <span class="password-toggle" id="loginToggle">
+                  <i class="fas fa-eye"></i>
+                </span>
+              </div>
+              <div class="text-right">
+                <a href="forgot-password.html" class="text-sm"
+                  >Forgot password?</a
+                >
+              </div>
+            </div>
+
+            <button type="submit" class="btn-auth">Log In</button>
+          </form>
+
+          <div class="auth-footer">
+            Don't have an account? <a href="signup.html">Sign up</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize auth functionality
+        initAuth();
+
+        // Password toggle
+        const loginToggle = document.getElementById("loginToggle");
+        const loginPassword = document.getElementById("loginPassword");
+
+        loginToggle.addEventListener("click", function () {
+          const icon = this.querySelector("i");
+          if (loginPassword.type === "password") {
+            loginPassword.type = "text";
+            icon.classList.replace("fa-eye", "fa-eye-slash");
+          } else {
+            loginPassword.type = "password";
+            icon.classList.replace("fa-eye-slash", "fa-eye");
+          }
+        });
+
+        // Check if redirected from signup with success
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get("signup") === "success") {
+          showMessage(
+            "Account created successfully! Please log in.",
+            "success"
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

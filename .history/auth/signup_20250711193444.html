@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoomAI - Sign Up</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="auth.css" />
+    <style>
+      .auth-container {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+      
+      .auth-illustration {
+        flex: 1;
+        background-color: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      
+      .svg-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .auth-form-container {
+        width: 450px;
+        height: 100vh;
+        overflow-y: auto;
+        padding: 2rem;
+        background: white;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+      }
+      
+      .auth-card {
+        display: flex;
+        width: 100%;
+        height: 100%;
+      }
+      
+      .auth-form {
+        max-height: 80vh;
+        overflow-y: auto;
+        padding-right: 10px;
+      }
+      
+      /* Custom scrollbar */
+      .auth-form::-webkit-scrollbar {
+        width: 6px;
+      }
+      
+      .auth-form::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <!-- Illustration Side -->
+        <div class="auth-illustration">
+          <div class="svg-container">
+            <svg width="100%" height="100%" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet">
+              <!-- Modern living room SVG -->
+              <rect width="100%" height="100%" fill="#f0f4f8" />
+              
+              <!-- Room walls -->
+              <rect x="100" y="100" width="1000" height="600" fill="white" stroke="#333" stroke-width="2" />
+              
+              <!-- Floor -->
+              <rect x="100" y="700" width="1000" height="100" fill="#e0e0e0" />
+              
+              <!-- Large window -->
+              <rect x="700" y="100" width="300" height="400" fill="#a5d8ff" opacity="0.7" />
+              <line x1="700" y1="300" x2="1000" y2="300" stroke="#333" stroke-width="1" />
+              <line x1="850" y1="100" x2="850" y2="500" stroke="#333" stroke-width="1" />
+              
+              <!-- Sofa -->
+              <rect x="200" y="500" width="400" height="100" rx="10" fill="#5f3dc4" />
+              <rect x="200" y="480" width="400" height="20" rx="10" fill="#5f3dc4" />
+              
+              <!-- Coffee table -->
+              <rect x="350" y="620" width="200" height="80" rx="5" fill="#868e96" />
+              
+              <!-- Armchair -->
+              <rect x="650" y="500" width="120" height="100" rx="10" fill="#40c057" />
+              <rect x="650" y="480" width="120" height="20" rx="10" fill="#40c057" />
+              
+              <!-- Rug -->
+              <rect x="250" y="550" width="300" height="200" rx="20" fill="#f783ac" opacity="0.3" />
+              
+              <!-- Potted plant -->
+              <circle cx="150" cy="650" r="30" fill="#69db7c" />
+              <rect x="140" y="680" width="20" height="50" fill="#868e96" />
+              
+              <!-- Decorative elements -->
+              <rect x="150" y="150" width="200" height="150" fill="#ffe066" rx="5" />
+              <circle cx="250" cy="250" r="40" fill="white" />
+              
+              <!-- Abstract art piece -->
+              <polygon points="900,200 950,150 1000,200 950,250" fill="#ff8787" />
+              <polygon points="900,250 950,200 1000,250 950,300" fill="#fcc419" />
+              
+              <!-- Lighting -->
+              <circle cx="600" cy="100" r="40" fill="#ffd43b" opacity="0.8" />
+              <path d="M600,140 L600,180 M560,120 L540,140 M640,120 L660,140" stroke="#ffd43b" stroke-width="3" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="auth-form-container">
+          <div class="auth-logo">
+            <img src="../assets/logo.svg" alt="logo" />
+            <h1>RoomAI</h1>
+          </div>
+
+          <div class="auth-message auth-success" id="signupSuccess">
+            Account created successfully!
+          </div>
+
+          <div class="auth-message auth-error" id="signupError">
+            Error creating account
+          </div>
+
+          <h2 class="auth-title">Get Started</h2>
+
+          <!-- OAuth Buttons -->
+          <div class="oauth-buttons">
+            <button class="oauth-btn google">
+              <i class="fab fa-google"></i> Continue with Google
+            </button>
+            <button class="oauth-btn apple">
+              <i class="fab fa-apple"></i> Continue with Apple
+            </button>
+          </div>
+
+          <div class="divider">or</div>
+
+          <!-- Signup Form -->
+          <form class="auth-form" id="signupForm">
+            <div class="form-group">
+              <label for="signupName">Full Name</label>
+              <div class="input-with-icon">
+                <i class="fas fa-user"></i>
+                <input
+                  type="text"
+                  id="signupName"
+                  class="form-control"
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signupEmail">Email</label>
+              <div class="input-with-icon">
+                <i class="fas fa-envelope"></i>
+                <input
+                  type="email"
+                  id="signupEmail"
+                  class="form-control"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock"></i>
+                <input
+                  type="password"
+                  id="signupPassword"
+                  class="form-control"
+                  placeholder="Create a password"
+                  required
+                />
+                <span class="password-toggle" id="signupToggle">
+                  <i class="fas fa-eye"></i>
+                </span>
+              </div>
+              <div class="text-sm text-gray">
+                Minimum 8 characters with at least one number
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signupConfirm">Confirm Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock"></i>
+                <input
+                  type="password"
+                  id="signupConfirm"
+                  class="form-control"
+                  placeholder="Confirm your password"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <input type="checkbox" id="termsAgree" />
+              <label for="termsAgree" class="inline">
+                I agree to the <a href="#">Terms of Service</a> and
+                <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-auth btn-auth-accent">
+              Create Account
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Already have an account? <a href="login.html">Log in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize auth functionality
+        initAuth();
+
+        // Password toggle
+        const signupToggle = document.getElementById("signupToggle");
+        const signupPassword = document.getElementById("signupPassword");
+
+        signupToggle.addEventListener("click", function () {
+          const icon = this.querySelector("i");
+          if (signupPassword.type === "password") {
+            signupPassword.type = "text";
+            icon.classList.replace("fa-eye", "fa-eye-slash");
+          } else {
+            signupPassword.type = "password";
+            icon.classList.replace("fa-eye-slash", "fa-eye");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
